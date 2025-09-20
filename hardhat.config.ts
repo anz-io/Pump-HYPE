@@ -17,11 +17,26 @@ const config: HardhatUserConfig = {
       accounts: [
         process.env.PRIVATE_KEY_ADMIN!,
       ]
-      // explorer: https://app.hyperliquid-testnet.xyz/explorer
+    },
+    hyper: {
+      url: "https://rpc.hyperliquid.xyz/evm",
+      accounts: [
+        process.env.PRIVATE_KEY_ADMIN!,
+      ]
     }
   },
   etherscan: {
-    enabled: false
+    apiKey: process.env.API_ETHERSCAN!,
+    customChains: [
+      {
+        network: "hyper",
+        chainId: 999,
+        urls: {
+          apiURL: "https://api.etherscan.io/v2/api",
+          browserURL: "https://sonicscan.org"
+        }
+      },
+    ]
   }
 };
 

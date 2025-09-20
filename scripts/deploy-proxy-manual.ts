@@ -8,11 +8,11 @@ async function main() {
   const [admin] = await ethers.getSigners()
 
   const pumphype = await ethers.getContractAt(
-    "PumpToken", process.env.HYPETEST_PUMP_TOKEN!
+    "PumpToken", process.env.HYPE_PUMP_TOKEN!
   ) as PumpToken
 
   const proxy = await deployContract("TransparentUpgradeableProxy", [
-    process.env.HYPETEST_HYPE_STAKING_IMPL!,
+    process.env.HYPE_HYPE_STAKING_IMPL!,
     admin.address,
     "0xc4d66de8" + "000000000000000000000000" + (await pumphype.getAddress()).slice(2),
       // selector for `initialize(address pumpTokenAddress)`
@@ -26,7 +26,7 @@ async function main() {
   await pumphypestaking.setAllowInstantUnstake(true)
   await pumphypestaking.setAllowClaim(true)
   await pumphypestaking.setStakeAssetCap(parseEther("10000"))
-  await pumphypestaking.stake({ value: parseEther("0.001") })
+  await pumphypestaking.stake({ value: parseEther("0.00001") })
 }
 
 main()
